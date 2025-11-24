@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restrições</title>
+    <link rel="icon" href="img/logo-img.png" type="image/png">
+    <style>
+    @font-face {
+        font-family: "Louis George Cafe";
+        src: url(fontes/louis_george_cafe/Louis\ George\ Cafe\ Light.ttf) format("truetype");
+    }
+
+    @font-face {
+    font-family: "mousse";
+    src:
+    url("fontes/mousse/Mousse-Regular.otf") format("otf");
+    }
+
+        
+    body {
+        font-family: 'Louis George Cafe', Arial, sans-serif;
+        font-weight: 500; 
+        font-size: 22px;
+        background-color: #FFF9EA;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .logo img {
+        display: block;
+        margin: 0 auto;
+        margin-top: 0;
+        width: 250px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .restricoes p{
+        text-align: center;
+        font-size: 50px;
+        margin-top: 50px;
+        margin-bottom: 0;
+        font-family: 'Louis George Cafe', Arial, sans-serif;
+        color: #9EC662;
+    }
+
+    .textinho p {
+        margin-top: 0;
+        text-align: center;
+        font-size: 22px;
+        margin-bottom: 60px;
+    }
+
+
+    input[type="checkbox"]{
+        margin-right: 10px;
+        transform: scale(1.4); 
+        transform-origin: center; 
+        cursor: pointer;
+        vertical-align: middle;
+        
+    }
+
+    .botao {
+        margin-top: 20px;
+        width: auto; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 24px; 
+    }
+
+    .botao button {
+        background-color: #F8694D;
+        color: #FFF9EA;
+        border: none;
+        padding: 14px 32px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 25px;
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.16);
+        margin-top: 30px;
+        font-family: 'Louis George Cafe', Arial, sans-serif;
+        margin-left: 0; 
+    }
+
+    input[type="text"]{
+        margin-left: 45px;
+        font-family: 'Louis George Cafe', Arial, sans-serif;
+        transform: scale(1.4);
+        cursor: pointer;
+        font-size: 14px;
+        margin-bottom: 17px;
+        width: 175px;
+    }
+
+    .restricoes-form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px; 
+        margin-top: 20px;
+    }
+
+    .checkbox-item {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;       
+        width: 320px;   
+        margin: 0;      
+    }
+    .checkbox-item label {
+        margin: 0;
+        line-height: 1;
+        vertical-align: middle;
+        font-size: 22px;
+    }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="logo">
+        <img src="img/logo.png" alt="Logo">
+    </div>
+
+    <div class="restricoes">
+        <strong><p>Diga-nos suas restrições alimentares, se houver</p></strong>
+    </div>
+
+    <div class="textinho">
+        <p>Estamos montando seu plano personalizado. Priorizando tornar o mais acessível possível.</p>
+    </div>
+
+    <form class="restricoes-form" method="POST" action="processa_restricoes.php">
+        
+        <div class="checkbox-item">
+            <input type="checkbox" id="sem-restricoes" name="restricoes[]" value="nenhuma">
+            <label for="sem-restricoes">Sem restrições</label>
+        </div>
+
+        <div class="checkbox-item">
+            <input type="checkbox" id="vegetariano" name="restricoes[]" value="vegetariano">
+            <label for="vegetariano">Vegetariano</label>
+        </div>
+
+        <div class="checkbox-item">
+            <input type="checkbox" id="vegano" name="restricoes[]" value="vegano">
+            <label for="vegano">Vegano</label>
+        </div>
+
+        <div class="checkbox-item">
+            <input type="checkbox" id="gluten" name="restricoes[]" value="gluten">
+            <label for="gluten">Intolerante a glúten</label>
+        </div>
+
+        <div class="checkbox-item">
+            <input type="checkbox" id="lactose" name="restricoes[]" value="lactose">
+            <label for="lactose">Intolerante a lactose</label>
+        </div>
+
+        <div class="checkbox-item">
+            <input type="checkbox" id="acucar" name="restricoes[]" value="acucar">
+            <label for="acucar">Sem açúcar adicionado</label>
+        </div>
+
+        <div class="checkbox-item">
+            <input type="checkbox" id="low-carb" name="restricoes[]" value="low-carb">
+            <label for="low-carb">Low Carb</label>
+        </div>
+
+        <div class="checkbox-item">
+            <input type="checkbox" id="alergia" name="restricoes[]" value="alergia">
+            <label for="alergia">Alergia a alimentos</label>
+        </div>
+
+        <div class="alergia container">
+            <label for="alergia-detalhes">Se sim, qual?</label>
+            <input type="text" id="alergia-detalhes" name="alergia_detalhes" placeholder="Digite o nome do alimento">
+        </div>
+
+        <div class="botao">
+            <button type="button" class="btn btn-secondary" onclick="window.location.href='personalizar.php'">Voltar</button>
+            
+            <button type="submit" class="btn btn-primary">Avançar</button>
+        </div>
+        
+    </form> </body>
+</html>
